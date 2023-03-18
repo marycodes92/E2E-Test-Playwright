@@ -1,0 +1,37 @@
+{
+  "name": "e2e-test-playwright",
+  "version": "1.0.0",
+  "description": "This is a personal End-2-End test project.",
+  "main": "index.js",
+  "scripts": {
+    "test:e2e": "PWDEBUG=1 playwright test --headed",
+    "test:e2e:ci": "playwright test --max-failures=0",
+    "format": "npm run prettier:write && npm run eslint:write",
+    "prettier:write": "prettier --write \"**/*.{ts,tsx,js,json}\" --config ./.prettierrc",
+    "eslint:write": "eslint --fix"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marycodes92/E2E-Test-Playwright.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/marycodes92/E2E-Test-Playwright/issues"
+  },
+  "homepage": "https://github.com/marycodes92/E2E-Test-Playwright#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.31.1",
+    "@typescript-eslint/eslint-plugin": "^5.55.0",
+    "@typescript-eslint/parser": "^5.55.0",
+    "eslint": "^8.36.0",
+    "eslint-config-google": "^0.14.0",
+    "eslint-plugin-better-styled-components": "^1.1.2",
+    "playwright": "^1.31.1",
+    "typescript": "^5.0.2"
+  },
+  "dependencies": {
+    "prettier": "^2.8.4"
+  }
+}

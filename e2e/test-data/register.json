@@ -1,0 +1,27 @@
+{
+  "valid_details": {
+    "firstName": "Ikechukwu",
+    "lastName": "Odinaka",
+    "address": "Kings street, Abraham Adesanya",
+    "city": "Lekki",
+    "state": "Lagos",
+    "zip-code": "87654654",
+    "phone": "+234698097669",
+    "ssn": "876587654678",
+    "username": "userikechukwu",
+    "password": "password123"
+  },
+  "invalid_details": {
+    "firstName": "something",
+    "lastName": "Odinaka",
+    "address": "Kings street, Abraham Adesanya",
+    "city": "Lekki",
+    "state": "Lagos",
+    "zip-code": "87654654",
+    "phone": "+234698097669",
+    "ssn": "876587654678",
+    "username": "userikechukwu",
+    "password": "password123",
+    "confirm_password": "password"
+  }
+}
