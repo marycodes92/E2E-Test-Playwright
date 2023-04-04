@@ -1,0 +1,34 @@
+{
+  "registerPage": {
+    "register": "//*[@id=\"loginPanel\"]/p[2]/a",
+    "firstName": "form[id=\"customerForm\"] input[id=\"customer.firstName\"]",
+    "lastName": "form[id=\"customerForm\"] input[id=\"customer.lastName\"]",
+    "address": "form[id=\"customerForm\"] input[id=\"customer.address.street\"]",
+    "city": "form[id=\"customerForm\"] input[id=\"customer.address.city\"]",
+    "state": "form[id=\"customerForm\"] input[id=\"customer.address.state\"]",
+    "zip_code": "form[id=\"customerForm\"] input[id=\"customer.address.zipCode\"]",
+    "phone": "form[id=\"customerForm\"] input[id=\"customer.phoneNumber\"]",
+    "ssn": "form[id=\"customerForm\"] input[id=\"customer.ssn\"]",
+    "username": "form[id=\"customerForm\"] input[id=\"customer.username\"]",
+    "password": "form[id=\"customerForm\"] input[id=\"customer.password\"]",
+    "confirm_password": "form[id=\"customerForm\"] input[id=\"repeatedPassword\"]",
+    "submit": "form[id=\"customerForm\"] input[class=\"button\"]"
+  },
+  "loginPage": {
+    "username": "//*[@id=\"loginPanel\"]/form/div[1]/input",
+    "password": "//*[@id=\"loginPanel\"]/form/div[2]/input",
+    "login": "//*[@id=\"loginPanel\"]/form/div[3]/input",
+    "validate": "//*[@id=\"rightPanel\"]/div"
+  },
+  "forgotPasswordPage": {
+    "forgetPasswordLink": "//*[@id=\"loginPanel\"]/p[1]/a",
+    "firstName": "form[id=\"lookupForm\"] input[id=\"firstName\"]",
+    "lastName": "form[id=\"lookupForm\"] input[id=\"lastName\"]",
+    "address": "form[id=\"lookupForm\"] input[id=\"address.street\"]",
+    "city": "form[id=\"lookupForm\"] input[id=\"address.city\"]",
+    "state": "form[id=\"lookupForm\"] input[id=\"address.state\"]",
+    "zip_code": "form[id=\"lookupForm\"] input[id=\"address.zipCode\"]",
+    "ssn": "form[id=\"lookupForm\"] input[id=\"ssn\"]",
+    "submit": "//*[@id=\"lookupForm\"]/table/tbody/tr[8]/td[2]/input"
+  }
+}

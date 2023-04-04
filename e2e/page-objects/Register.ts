@@ -1,5 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { IRegister } from '../../interface';
+import * as selectors from '../selectors.json';
 
 export class Register {
   readonly page: Page;
@@ -19,41 +20,21 @@ export class Register {
 
   constructor(page: Page) {
     this.page = page;
-    this.register = page.locator('a', { hasText: 'Register' });
-    this.firstName = page.locator(
-      'form[id="customerForm"] input[id="customer.firstName"]',
-    );
-    this.lastName = page.locator(
-      'form[id="customerForm"] input[id="customer.lastName"]',
-    );
-    this.address = page.locator(
-      'form[id="customerForm"] input[id="customer.address.street"]',
-    );
-    this.city = page.locator(
-      'form[id="customerForm"] input[id="customer.address.city"]',
-    );
-    this.state = page.locator(
-      'form[id="customerForm"] input[id="customer.address.state"]',
-    );
-    this.zipCode = page.locator(
-      'form[id="customerForm"] input[id="customer.address.zipCode"]',
-    );
-    this.phoneNo = page.locator(
-      'form[id="customerForm"] input[id="customer.phoneNumber"]',
-    );
-    this.ssn = page.locator('form[id="customerForm"] input[id="customer.ssn"]');
-    this.username = page.locator(
-      'form[id="customerForm"] input[id="customer.username"]',
-    );
-    this.password = page.locator(
-      'form[id="customerForm"] input[id="customer.password"]',
-    );
+    this.register = page.locator(selectors.registerPage.register);
+    this.firstName = page.locator(selectors.registerPage.firstName);
+    this.lastName = page.locator(selectors.registerPage.lastName);
+    this.address = page.locator(selectors.registerPage.address);
+    this.city = page.locator(selectors.registerPage.city);
+    this.state = page.locator(selectors.registerPage.state);
+    this.zipCode = page.locator(selectors.registerPage.zip_code);
+    this.phoneNo = page.locator(selectors.registerPage.phone);
+    this.ssn = page.locator(selectors.registerPage.ssn);
+    this.username = page.locator(selectors.registerPage.username);
+    this.password = page.locator(selectors.registerPage.password);
     this.confirmPassword = page.locator(
-      'form[id="customerForm"] input[id="repeatedPassword"]',
+      selectors.registerPage.confirm_password,
     );
-    this.submitReg = page.locator(
-      'form[id="customerForm"] input[class="button"]',
-    );
+    this.submitReg = page.locator(selectors.registerPage.submit);
   }
 
   async registration(options: IRegister) {

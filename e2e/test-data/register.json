@@ -11,5 +11,15 @@
     "username": "userikechukwu",
     "password": "password123",
     "confirm_password": "password"
+  },
+  "invalid_credentials": {
+    "firstName": "hycieths",
+    "lastName": "ikujhygf",
+    "address": "iugjvcialo;oik",
+    "city": "jkuyhgf",
+    "state": "Lagos",
+    "zip_code": "87654654",
+    "phone": "+234698097669",
+    "ssn": "iouhgfhjkl"
   }
 }
