@@ -1,0 +1,5 @@
+{
+  "index.htm": ["color-contrast", "html-has-lang", "image-alt", "label", "link-name"],
+  "register.htm": ["color-contrast", "html-has-lang", "image-alt", "label", "link-name"],
+  "lookup.htm": ["color-contrast", "html-has-lang", "image-alt", "label", "link-name"]
+}

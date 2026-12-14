@@ -1,9 +1,5 @@
 {
-    "printWidth": 80,
-    "tabWidth": 2,
-    "useTabs": false,
-    "trailingComma": "all",
-    "singleQuote": true,
-    "semi": true,
-    "quoteProps": "consistent"
+  "singleQuote": true,
+  "trailingComma": "all",
+  "printWidth": 90
 }
