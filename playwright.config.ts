@@ -1,44 +1,31 @@
-import { PlaywrightTestConfig, devices } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
+import { BASE_URL } from './src/config/env';
 
-process.env['URL'] = 'https://parabank.parasoft.com/parabank';
+const isCI = !!process.env.CI;
 
-console.log('URL:', process.env['URL']);
-const config: PlaywrightTestConfig = {
-  timeout: 30_000,
-  retries: 1,
-
-  preserveOutput: 'always',
-  // reporter: [
-  //   ['junit', { outputFile: 'reports/result-junits.xml' }],
-  //   ['html', { outputFolder: 'reports/html' }],
-  // ],
-
-  maxFailures: 0,
+export default defineConfig({
+  testDir: './tests',
+  // Serial on purpose: ParaBank fails when accounts are created concurrently (PB-007).
+  fullyParallel: false,
+  forbidOnly: isCI,
+  retries: isCI ? 1 : 0,
   workers: 1,
-
+  reporter: isCI
+    ? [['list'], ['html', { open: 'never' }], ['github']]
+    : [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: process.env['URL'],
-    trace: 'off',
-    acceptDownloads: true,
-    screenshot: 'off',
-    contextOptions: {
-      ignoreHTTPSErrors: true,
-    },
+    baseURL: BASE_URL,
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
   },
-
   projects: [
+    { name: 'setup', testMatch: /app\.setup\.ts/ },
+    { name: 'api', testDir: './tests/api', dependencies: ['setup'] },
     {
-      name: 'chrome:desktop',
+      name: 'chromium',
+      testMatch: /(ui|a11y)\/.*\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
+      dependencies: ['setup'],
     },
-    /*
-    {
-      name: 'chrome:mobile',
-      use: {
-        ...devices['Pixel 5'],
-      },
-    },
-    */
   ],
-};
-export default config;
+});

@@ -1,38 +1,43 @@
 {
-  "name": "e2e-test-playwright",
-  "version": "1.0.0",
-  "description": "This is a personal End-2-End test project.",
-  "main": "index.js",
-  "scripts": {
-    "test:e2e": "PWDEBUG=1 playwright test --headed",
-    "test:e2e:ci": "playwright test --max-failures=0",
-    "format": "npm run prettier:write && npm run eslint:write",
-    "prettier:write": "prettier --write \"**/*.{ts,tsx,js,json}\" --config ./.prettierrc",
-    "eslint:write": "eslint --fix"
-  },
+  "name": "parabank-e2e-playwright",
+  "version": "2.0.0",
+  "private": true,
+  "description": "UI, API and accessibility test automation for the ParaBank demo banking app, built with Playwright and TypeScript.",
+  "author": "Mary Onuorah",
+  "license": "ISC",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/marycodes92/E2E-Test-Playwright.git"
+    "url": "git+https://github.com/marycodes92/e2e-test-playwright.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/marycodes92/E2E-Test-Playwright/issues"
+  "engines": {
+    "node": ">=20"
   },
-  "homepage": "https://github.com/marycodes92/E2E-Test-Playwright#readme",
+  "scripts": {
+    "app:up": "docker run -d --rm --name parabank -p 127.0.0.1:8080:8080 parasoft/parabank@sha256:975529f01d27dad4ebe18d9160a31cbf3f91b2f097c94d8c4f2bf3af68353e11",
+    "app:down": "docker stop parabank",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=chromium",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "repro:pb007": "node scripts/repro-pb007.mjs"
+  },
   "devDependencies": {
-    "@playwright/test": "^1.31.1",
-    "@typescript-eslint/eslint-plugin": "^5.55.0",
-    "@typescript-eslint/parser": "^5.55.0",
-    "eslint": "^8.36.0",
-    "eslint-config-google": "^0.14.0",
-    "eslint-plugin-better-styled-components": "^1.1.2",
-    "playwright": "^1.31.1",
-    "typescript": "^5.0.2"
-  },
-  "dependencies": {
-    "prettier": "^2.8.4",
-    "undici": "^5.21.0"
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-playwright": "^2.12.2",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
   }
 }

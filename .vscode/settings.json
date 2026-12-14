@@ -1,20 +1,5 @@
 {
-  "files.exclude": {
-    "**/.git": true,
-    "**/.gitkeep": true,
-    "node_modules": true
-  },
-  "prettier.configPath": ".prettierrc",
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,
-  "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": true
-  },
-  "eslint.rules.customizations": [
-    {
-      "rule": "*",
-      "severity": "error"
-    }
-  ],
-  "eslint.validate": ["javascript", "typescript"]
+  "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" }
 }
